@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>📝 Online Quiz Application</h2>
+>
+
+    {% if questions %}
+    <form action="/submit" method="post">
+        {% for q in questions %}
+            <div class="question">
+                <p><b>{{ q['question'] }}</b></p>
+
+                <label>
+                    <input type="radio" name="{{ q['id'] }}" value="{{ q['option1'] }}"> {{ q['option1'] }}
+                </label><br>
+
+                <label>
+                    <input type="radio" name="{{ q['id'] }}" value="{{ q['option2'] }}"> {{ q['option2'] }}
+                </label><br>
+
+                <label>
+                    <input type="radio" name="{{ q['id'] }}" value="{{ q['option3'] }}"> {{ q['option3'] }}
+                </label><br>
+
+                <label>
+                    <input type="radio" name="{{ q['id'] }}" value="{{ q['option4'] }}"> {{ q['option4'] }}
+                </label>
+            </div>
+        {% endfor %}
+
+        <button type="submit">Submit Quiz</button>
+    </form>
+    {% else %}
+        <p>No questions available.</p>
+    {% endif %}
+</body>
+</html>
